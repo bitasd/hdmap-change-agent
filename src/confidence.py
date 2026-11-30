@@ -75,7 +75,9 @@ def score(row: pd.Series) -> dict:
                 "p_identity": round(p_id, 2), "p_paint_at_map": round(p_still, 2)}
 
     # Road seen, no paint in the band: how much did we look, and how bare is it?
-    kind = "CROSSWALK" if row.type == "CROSSWALK" else row.type.split("_")[0]
+    # Any solid part (SOLID_WHITE, DASH_SOLID_YELLOW, DOUBLE_SOLID_...) means continuous paint should be there;
+    # dashed-only and UNKNOWN markings get the cautious dashed scale.
+    kind = "CROSSWALK" if row.type == "CROSSWALK" else ("SOLID" if "SOLID" in row.type else "DASHED")
     seen_m = row.ground_coverage * row.length_m
     p_looked = 1 - np.exp(-seen_m / MISSING_LENGTH_SCALE_M[kind])
     p_bare = 1 - p_not_bare(row.line_intensity_p90)

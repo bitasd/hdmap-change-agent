@@ -1,0 +1,11 @@
+log,note,truth,change_types,elements_seen,n_matches,n_moved,n_paint_missing,n_uncertain,max_flag_conf,labeled_elements,labeled_seen,labeled_flagged,flags_off_label,labeled_verdicts,syn_tests,syn_correct,syn_uncertain,syn_wrong,syn_within_5cm
+01bb304d7bd835f8bbef7086b688e35e__Summer_2019,"dev: 4 lanes -> 2 + bike lane, dashed line removed (WDC)",mismatch,lane_geometry_change,31,9,1,7,14,1.0,3,3,3,5,lane_33045168_L=paint_missing(0.94);lane_33046814_L=paint_missing(0.97);lane_33047210_R=paint_missing(0.55),36,26,10,0,0.71
+1SKq8bGqPRZq6PUbFgTwVLyMZEwtiD2S__Summer_2020,"road narrowed, centerline shifted",mismatch,lane_geometry_change,11,5,2,3,1,1.0,2,1,1,4,lane_83204828_L=paint_missing(0.89),20,18,2,0,1.0
+8zeNElNT6mNvKxUAzB0IooE0qo8I75e9__Summer_2020,"repaved, lines removed (PIT)",mismatch,lane_geometry_change,59,2,0,31,26,1.0,10,10,7,24,lane_83209029_L=paint_missing(1.00);lane_83209050_L=paint_missing(1.00);lane_83209201_L=uncertain(0.49);lane_83209225_L=paint_missing(0.99);lane_83209231_L=paint_missing(1.00);lane_83209322_L=paint_missing(1.00);lane_83209744_L=paint_missing(1.00);lane_83209795_L=uncertain(0.00);lane_83209797_L=paint_missing(1.00);lane_83209817_L=uncertain(0.40),8,5,3,0,0.5
+nrrQP1daZFx5oKBfIcMEt4J004o3QSeK__Summer_2020,"1 crosswalk removed, 2 kept",mismatch,delete_crosswalk,30,16,2,1,11,1.0,2,2,0,3,xwalk_6570063=uncertain(0.00);xwalk_6570066=uncertain(0.00),64,50,14,0,0.9
+WKdv3YSBogcfx2ivUoSlNNRwX7gNDxiA__Autumn_2020,crosswalk removed (MIA),mismatch,delete_crosswalk,60,19,1,1,39,0.99,2,2,1,1,lane_153042932_L=matches(0.97);xwalk_10102071=moved(0.99),76,28,48,0,0.91
+iq1DbXgcmkBLNjBydqZ2b3uAVCESglqa__Summer_2020,new crosswalk (no map element to check),mismatch,insert_crosswalk,31,4,0,9,18,1.0,3,3,0,9,lane_91037812_L=uncertain(0.20);xwalk_6166429=matches(1.00);xwalk_6166457=matches(0.96),16,16,0,0,1.0
+4jptcpHjg76VmiNmHtb8x2qKkIBeBeBW__Summer_2020,"same street as 1SKq, after the map update",match,,15,10,0,4,1,1.0,0,0,0,4,,40,33,7,0,0.97
+fzt2N0vjcQ0qiV5APbtelI6beq8tMtEE__Summer_2020,"same street as 1SKq, after the map update",match,,11,8,0,1,2,1.0,0,0,0,1,,32,26,6,0,0.97
+Ixz1DHSjVyEyCNM7sF0EfXy1HxgDgjtP__Winter_2021,no change,match,,111,53,1,3,54,1.0,0,0,0,4,,212,132,80,0,0.88
+iIvOTBBXaRQmpWkFTFC9WLRoeNoDSLA8__Autumn_2020,repaved but no change,match,,3,0,3,0,0,0.99,0,0,0,3,,0,0,0,0,0.08

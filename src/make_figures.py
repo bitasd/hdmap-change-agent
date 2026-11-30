@@ -18,7 +18,7 @@ from av2.utils.io import read_city_SE3_ego, read_feather
 from deviation import inside_crosswalks, painted_boundaries, signed_offsets
 from map_geom import lane_boundaries, on_map_paint
 from confidence import TOLERANCE_CM, score_table
-from measure_deviation import labeled_change_points, measure_log
+from measure_deviation import labeled_change_shapes, measure_log
 from paint import ground_mask, paint_mask
 from tbv_io import load_city_points, load_map
 
@@ -244,8 +244,8 @@ def main() -> None:
     save(fig, args.out, "08_crosswalk_zoom.png")
 
     # Phase 3: measure every painted element.
-    label_pts = labeled_change_points(args.labels, args.log_dir.name)
-    table, shifts = measure_log(xyz, intensity, rng_m, avm, label_pts)
+    label_shapes = labeled_change_shapes(args.labels, args.log_dir.name)
+    table, shifts = measure_log(xyz, intensity, rng_m, avm, label_shapes)
     table = score_table(table)
     boundaries = {eid: xy for eid, _, xy in painted_boundaries(avm)}
 
@@ -282,8 +282,9 @@ def main() -> None:
     for eid, st in table[["element", "status"]].values:
         color, lw, ls = status_style[st]
         ax.plot(*polys[eid].T, color=color, lw=lw, ls=ls)
-    if label_pts is not None and len(label_pts):
-        ax.plot(*label_pts.T, color=INK, lw=1.5, ls="--")
+    if label_shapes:
+        for shape in label_shapes:
+            ax.plot(*shape.T, color=INK, lw=1.5, ls="--")
         ax.plot([], [], color=INK, lw=1.5, ls="--", label="TbV label: line removed (bike lane)")
     counts = table.status.value_counts()
     for st, (color, lw, ls) in status_style.items():
@@ -411,9 +412,9 @@ def main() -> None:
     measured = table[table.status == "measured"]
     good = shifts.error_cm.abs() <= 5
     stats |= {"elements_total": len(table), "status_counts": counts.to_dict(),
-              "labeled_elements": int(table.labeled_change.sum()) if label_pts is not None else None,
+              "labeled_elements": int(table.labeled_change.sum()) if label_shapes is not None else None,
               "labeled_paint_missing": int((table.labeled_change & (table.status == "paint_missing")).sum())
-              if label_pts is not None else None,
+              if label_shapes is not None else None,
               "measured_abs_offset_median_cm": round(float(measured.offset_cm.abs().median()), 1),
               "synthetic_within_5cm_lanes": round(float(good[shifts.type != "CROSSWALK"].mean()), 2),
               "synthetic_within_5cm_crosswalks": round(float(good[shifts.type == "CROSSWALK"].mean()), 2)}
@@ -425,7 +426,7 @@ def main() -> None:
     expected = np.where((syn.base_offset_cm - syn.injected_cm).abs() > TOLERANCE_CM, "moved", "matches")
     outcome = np.where(syn.verdict_after == expected, "correct",
                        np.where(syn.verdict_after == "uncertain", "uncertain", "wrong"))
-    labeled = table[table.labeled_change.fillna(False).astype(bool)] if label_pts is not None else table.iloc[:0]
+    labeled = table[table.labeled_change.fillna(False).astype(bool)] if label_shapes is not None else table.iloc[:0]
     stats |= {"verdict_counts": table.verdict.value_counts().to_dict(),
               "labeled_confidence": dict(zip(labeled.element, labeled.confidence)),
               "synthetic_verdicts": pd.Series(outcome).value_counts().to_dict()}

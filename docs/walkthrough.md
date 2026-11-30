@@ -76,12 +76,7 @@ Stacking 78 sweeps (every 2nd) gives a dense 6.3M-point picture of the street. T
 (lane boundaries in orange, crosswalk polygons in aqua) is drawn on top **without any adjustment**.
 The zebra crosswalk stripes in the LiDAR fall inside the map polygons: the poses and the map agree.
 
-Interactive version: [`src/view_rerun.py`](../src/view_rerun.py) opens the same data in the
-[Rerun](https://rerun.io) 3D viewer with a timeline to scrub through the drive.
-
-<!-- Rerun screenshot: save as docs/figures/09_rerun_viewer.png and uncomment.
-![Rerun 3D viewer](figures/09_rerun_viewer.png)
--->
+Interactive 3D version of this step: see [Explore the drive in 3D](#explore-the-drive-in-3d-rerun).
 
 ## 5. Keep the ground
 
@@ -306,6 +301,51 @@ bike-lane line) is not detected.
 
 ---
 
+## Explore the drive in 3D (Rerun)
+
+<!-- screenshot: run with --clean, save the window as docs/figures/rerun_viewer.png, then uncomment
+![The drive in the Rerun 3D viewer](figures/rerun_viewer.png)
+-->
+
+The figures above are flat, top-down snapshots. [Rerun](https://rerun.io) is an open-source viewer
+built for robotics data that changes over time: think of a telemetry dashboard where the "chart" is
+a 3D scene and you can drag a time slider. [`src/view_rerun.py`](../src/view_rerun.py) sends it:
+
+| Layer (entity) | What | Changes over time? |
+|---|---|---|
+| `world/lidar` | each sweep, moved into the city frame (step 3), colored by intensity | yes, 10 Hz |
+| `world/ego` | the car: a 4.9 x 2 m box placed at its pose | yes |
+| `world/ego_path` | the whole trajectory (red) | no |
+| `world/map/lane_boundaries` | HD map lane boundaries (orange), in true 3D | no |
+| `world/map/crosswalks` | HD map crosswalk outlines (cyan) | no |
+
+All layers share one coordinate system (the city frame) and one timeline, `drive_time` (seconds since
+the first sweep), so the viewer lines them up without any extra code.
+
+**Two ways to open it:**
+
+```bash
+source .venv/bin/activate
+python src/view_rerun.py data/$LOG            # explore: camera follows the car, drag the timeline
+python src/view_rerun.py data/$LOG --clean    # screenshot: fixed camera, all sweeps at once, no panels
+```
+
+**What to try:**
+- **Drag the time slider:** each sweep is a ring of points around the car; watch the rings slide down
+  the street as the car drives, and the bright zebra stripes appear inside the cyan crosswalks.
+- **Tilt the camera to street level:** the orange map lines lie *on* the ground points, not above or
+  below them. That is the 3D check that the poses and the map's heights agree.
+- **Hide layers** (eye icon in the left panel): hide `lidar` to see the bare map, or hide the map to see
+  only what the car measured.
+- **Click a point:** the right panel shows its exact coordinates.
+
+*Implementation notes:* the camera, background and "show all sweeps" history are set in code with a
+Rerun **blueprint**, so the view is reproducible. The timeline is named `drive_time` because Rerun
+already records its own `log_time` (the wall-clock time each message was sent); reusing that name
+made the slider show clock time instead of drive time.
+
+---
+
 ## Next
 
 **Evaluation on more drives (phase 5):** run the same pipeline on a handful of TbV drives, some labeled
@@ -330,5 +370,5 @@ for f in ring_front_center/315968867649927218 ring_rear_left/315968872657428278;
 done
 .venv/bin/python src/measure_deviation.py data/$LOG     # deviation, verdict, confidence + synthetic test (CSV)
 .venv/bin/python src/make_figures.py data/$LOG          # all figures above
-source .venv/bin/activate && python src/view_rerun.py data/$LOG   # 3D viewer
+source .venv/bin/activate && python src/view_rerun.py data/$LOG   # 3D viewer (add --clean for screenshots)
 ```

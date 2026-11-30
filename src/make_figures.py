@@ -9,6 +9,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyArrow
 
@@ -16,6 +17,7 @@ from av2.geometry.camera.pinhole_camera import PinholeCamera
 from av2.utils.io import read_city_SE3_ego, read_feather
 from deviation import inside_crosswalks, painted_boundaries, signed_offsets
 from map_geom import lane_boundaries, on_map_paint
+from confidence import TOLERANCE_CM, score_table
 from measure_deviation import labeled_change_points, measure_log
 from paint import ground_mask, paint_mask
 from tbv_io import load_city_points, load_map
@@ -244,6 +246,7 @@ def main() -> None:
     # Phase 3: measure every painted element.
     label_pts = labeled_change_points(args.labels, args.log_dir.name)
     table, shifts = measure_log(xyz, intensity, rng_m, avm, label_pts)
+    table = score_table(table)
     boundaries = {eid: xy for eid, _, xy in painted_boundaries(avm)}
 
     # 9. How one lane line is measured: straighten it, look at the sideways offsets.
@@ -350,6 +353,61 @@ def main() -> None:
                      x=0.01, ha="left", fontweight="bold", fontsize=13)
         save(fig, args.out, "12_map_in_camera.png")
 
+    # 13. Phase 4: verdict + confidence per observed element.
+    verdict_color = {"moved": AQUA, "paint_missing": ORANGE, "matches": BLUE, "uncertain": MUTED}
+    seen = table[table.verdict != "not_observed"].copy()
+    seen["_o"] = seen.verdict.map({v: i for i, v in enumerate(verdict_color)})
+    seen = seen.sort_values(["_o", "confidence"], ascending=[False, True]).reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(11, 0.3 * len(seen) + 1.5))
+    ax.axvline(0.5, color=INK_2, lw=0.8, ls="--")
+    ax.text(0.5, len(seen) - 0.3, " decide ≥ 0.5", color=INK_2, va="bottom")
+    for i, r in seen.iterrows():
+        ax.hlines(i, 0, r.confidence, color=verdict_color[r.verdict], lw=2)
+        ax.scatter(r.confidence, i, s=60, color=verdict_color[r.verdict], edgecolor=SURFACE, linewidth=1.5, zorder=3)
+        note = (f"{r.offset_cm:+.0f} ± {2 * r.sigma_cm:.0f} cm".replace("-0 ", "0 ").replace("+0 ", "0 ")
+                if r.status == "measured"
+                else {"paint_missing": "bare asphalt", "faint_paint": "faint paint"}[r.status])
+        ax.text(max(r.confidence, 0) + 0.02, i, note, va="center", color=INK_2, fontsize=8)
+    labels = [f"{r.element}{'  ← TbV label' if r.labeled_change else ''}" for _, r in seen.iterrows()]
+    ax.set_yticks(range(len(seen)), labels, fontsize=8)
+    ax.set_xlim(0, 1.18)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xlabel("confidence")
+    ax.set_ylim(-0.7, len(seen) + 0.3)
+    for v, c in verdict_color.items():
+        ax.scatter([], [], s=60, color=c, label=f"{v.replace('_', ' ')} ({(seen.verdict == v).sum()})")
+    ax.legend(loc="lower right")
+    ax.set_title("13. Verdict + confidence for every element the car saw")
+    save(fig, args.out, "13_confidence.png")
+
+    # 14. Why "moved" needs bare asphalt at the map's spot: two -80 cm cases, straightened.
+    ls_by_id = {ls.id: ls for ls in avm.get_scenario_lane_segments()}
+    near_ground = is_ground & (rng_m < 25)
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5), sharey=True)
+    for ax, eid in zip(axes, ("lane_33046813_L", "lane_33047193_R")):
+        _, lid, side = eid.split("_")
+        bnd = getattr(ls_by_id[int(lid)], "left_lane_boundary" if side == "L" else "right_lane_boundary")
+        off, along, keep = signed_offsets(xyz[near_ground, :2], bnd.xyz[:, :2], corridor=1.2)
+        inten = intensity[near_ground][keep]
+        o = np.argsort(inten)
+        sc = ax.scatter(along[o], 100 * off[o], c=inten[o], cmap=INTENSITY_CMAP, vmin=0, vmax=100, s=2,
+                        rasterized=True)
+        ax.axhline(0, color=ORANGE, lw=2)
+        r = table.set_index("element").loc[eid]
+        ax.axhline(r.offset_cm, color=BLUE, lw=1.2, ls="--")
+        ax.set_title(f"14{'ab'[axes.tolist().index(ax)]}. {eid}: {r.verdict} ({r.confidence:.2f})")
+        ax.text(0.01, 0.02, f"on the map line: intensity p90 = {r.line_intensity_p90:.0f}"
+                f" ({'bare asphalt' if r.line_intensity_p90 < 10 else 'faint paint'})",
+                transform=ax.transAxes, color=INK, fontsize=9,
+                bbox=dict(facecolor=SURFACE, edgecolor="none", alpha=0.85))
+        ax.set_xlabel("distance along the map line (m)")
+    axes[0].set_ylabel("sideways offset (cm)")
+    axes[0].plot([], [], color=ORANGE, lw=2, label="map line")
+    axes[0].plot([], [], color=BLUE, lw=1.2, ls="--", label="densest paint band (-80 cm)")
+    axes[0].legend(loc="upper right")
+    fig.colorbar(sc, ax=axes, shrink=0.8, label="LiDAR intensity (ground points)")
+    save(fig, args.out, "14_moved_or_not.png")
+
     measured = table[table.status == "measured"]
     good = shifts.error_cm.abs() <= 5
     stats |= {"elements_total": len(table), "status_counts": counts.to_dict(),
@@ -359,6 +417,18 @@ def main() -> None:
               "measured_abs_offset_median_cm": round(float(measured.offset_cm.abs().median()), 1),
               "synthetic_within_5cm_lanes": round(float(good[shifts.type != "CROSSWALK"].mean()), 2),
               "synthetic_within_5cm_crosswalks": round(float(good[shifts.type == "CROSSWALK"].mean()), 2)}
+
+    # Phase 4: verdicts, and the synthetic test scored as verdicts. Start from elements judged "matches";
+    # after shifting the map by d, the expected verdict is "moved" iff |measured offset - d| > tolerance.
+    syn = shifts.merge(table[["element", "verdict"]], on="element")
+    syn = syn[syn.verdict == "matches"]
+    expected = np.where((syn.base_offset_cm - syn.injected_cm).abs() > TOLERANCE_CM, "moved", "matches")
+    outcome = np.where(syn.verdict_after == expected, "correct",
+                       np.where(syn.verdict_after == "uncertain", "uncertain", "wrong"))
+    labeled = table[table.labeled_change.fillna(False).astype(bool)] if label_pts is not None else table.iloc[:0]
+    stats |= {"verdict_counts": table.verdict.value_counts().to_dict(),
+              "labeled_confidence": dict(zip(labeled.element, labeled.confidence)),
+              "synthetic_verdicts": pd.Series(outcome).value_counts().to_dict()}
 
     (args.out / "stats.json").write_text(json.dumps(stats, indent=2))
     print(json.dumps(stats, indent=2))

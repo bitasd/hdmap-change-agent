@@ -75,22 +75,36 @@ def painted_boundaries(avm: ArgoverseStaticMap):
     return out
 
 
+def densest_band(offsets: np.ndarray, half_width: float = 0.15) -> np.ndarray:
+    """Boolean mask of the points in the +-`half_width` window of offsets that holds the most points."""
+    srt = np.sort(offsets)
+    in_window = np.searchsorted(srt, srt + half_width) - np.searchsorted(srt, srt - half_width)
+    return np.abs(offsets - srt[in_window.argmax()]) < half_width
+
+
 def line_fit(offsets: np.ndarray, along: np.ndarray, bin_m: float = 0.5, inlier_m: float = 0.15) -> dict:
     """Find the painted line inside a corridor of signed offsets.
 
     A painted line shows up as a dense cluster of offsets; blobs (arrows, symbols) and other
     parallel lines add points elsewhere. So: find the offset whose +-`inlier_m` window holds the
     most points, keep those points, and report their median offset. `observed_m` is how much of the element's
-    length those points cover; blobs are short, real lines are long.
+    length those points cover; blobs are short, real lines are long. `competing_m` / `competing_cm` are
+    the length seen and offset of the next-densest band at least 2 * `inlier_m` away: a second long line
+    means we may have picked the wrong one.
     """
     if len(offsets) == 0:
-        return {"n_points": 0, "observed_m": 0.0, "inlier_frac": np.nan, "offset_cm": np.nan, "spread_cm": np.nan}
-    srt = np.sort(offsets)
-    in_window = np.searchsorted(srt, srt + inlier_m) - np.searchsorted(srt, srt - inlier_m)
-    peak = srt[in_window.argmax()]
-    inl = np.abs(offsets - peak) < inlier_m
+        return {"n_points": 0, "observed_m": 0.0, "competing_m": 0.0, "competing_cm": np.nan, "inlier_frac": np.nan,
+                "offset_cm": np.nan, "spread_cm": np.nan}
+    inl = densest_band(offsets, inlier_m)
     observed_m = np.unique((along[inl] / bin_m).astype(int)).size * bin_m
-    row = {"n_points": int(inl.sum()), "observed_m": observed_m, "inlier_frac": round(float(inl.mean()), 2)}
+    rest = np.abs(offsets - np.median(offsets[inl])) >= 2 * inlier_m
+    competing_m, competing_cm = 0.0, np.nan
+    if rest.any():
+        second = densest_band(offsets[rest], inlier_m)
+        competing_m = np.unique((along[rest][second] / bin_m).astype(int)).size * bin_m
+        competing_cm = round(100 * float(np.median(offsets[rest][second])), 1)
+    row = {"n_points": int(inl.sum()), "observed_m": observed_m, "competing_m": competing_m,
+           "competing_cm": competing_cm, "inlier_frac": round(float(inl.mean()), 2)}
     if inl.sum() < MIN_POINTS or observed_m < MIN_OBSERVED_M:
         return row | {"offset_cm": np.nan, "spread_cm": np.nan}
     med = np.median(offsets[inl])

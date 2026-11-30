@@ -21,5 +21,21 @@
   "labeled_paint_missing": 3,
   "measured_abs_offset_median_cm": 9.2,
   "synthetic_within_5cm_lanes": 0.6,
-  "synthetic_within_5cm_crosswalks": 1.0
+  "synthetic_within_5cm_crosswalks": 1.0,
+  "verdict_counts": {
+    "not_observed": 88,
+    "uncertain": 14,
+    "matches": 9,
+    "paint_missing": 7,
+    "moved": 1
+  },
+  "labeled_confidence": {
+    "lane_33045168_L": 0.94,
+    "lane_33046814_L": 0.97,
+    "lane_33047210_R": 0.55
+  },
+  "synthetic_verdicts": {
+    "correct": 26,
+    "uncertain": 10
+  }
 }

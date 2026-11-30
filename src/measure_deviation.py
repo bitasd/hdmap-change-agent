@@ -1,4 +1,4 @@
-"""Phase 3: per-element deviation table (cm) for one TbV log, plus a synthetic shift test.
+"""Phases 3-4: per-element deviation (cm) + verdict and confidence for one TbV log, plus a synthetic shift test.
 
 Usage: .venv/bin/python src/measure_deviation.py data/<LOG_ID> [--labels data/tbv_labels/tbv_val_split_annotations.json]
 
@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from confidence import score, score_table
 from deviation import inside_crosswalks, measure_boundary, measure_crosswalk, painted_boundaries
 from paint import ground_mask, paint_mask
 from tbv_io import load_city_points, load_map
@@ -73,11 +74,13 @@ def measure_log(xyz, intensity, rng, avm, label_pts=None) -> tuple[pd.DataFrame,
         if np.isnan(base["offset_cm"]):
             continue
         for shift in SHIFTS_M:
-            shifted = measure(shift)["offset_cm"]
-            recovered = base["offset_cm"] - shifted  # map moved +d -> paint looks d further the other way
+            after = measure(shift)
+            recovered = base["offset_cm"] - after["offset_cm"]  # map moved +d -> paint looks d further the other way
+            verdict = score(pd.Series({"type": kind} | after))
             shift_rows.append({"element": eid, "type": kind, "base_offset_cm": base["offset_cm"],
                                "injected_cm": round(100 * shift), "recovered_cm": round(recovered, 1),
-                               "error_cm": round(recovered - 100 * shift, 1)})
+                               "error_cm": round(recovered - 100 * shift, 1),
+                               "verdict_after": verdict["verdict"], "confidence_after": verdict["confidence"]})
     return pd.DataFrame(rows), pd.DataFrame(shift_rows)
 
 
@@ -93,17 +96,21 @@ def main() -> None:
     xyz, intensity, rng, _ = load_city_points(args.log_dir, every=2)
     avm = load_map(args.log_dir)
     table, shifts = measure_log(xyz, intensity, rng, avm, labeled_change_points(args.labels, log_id))
+    table = score_table(table)
 
-    order = {"paint_missing": 0, "measured": 1, "faint_paint": 2}
+    # Changes first (most confident on top), then matches, then uncertain.
+    order = {"moved": 0, "paint_missing": 1, "matches": 2, "uncertain": 3}
+    first = ["element", "type", "verdict", "confidence", "offset_cm", "sigma_cm", "status", "labeled_change"]
     observed = (table[table.status != "not_observed"]
-                .assign(_o=lambda t: t.status.map(order), _a=lambda t: -t.offset_cm.abs())
-                .sort_values(["_o", "_a"]).drop(columns=["_o", "_a"]))
+                .assign(_o=lambda t: t.verdict.map(order))
+                .sort_values(["_o", "confidence"], ascending=[True, False]).drop(columns=["_o"]))
+    observed = observed[first + [c for c in observed.columns if c not in first]]
     observed.to_csv(args.out / f"deviation_{log_id}.csv", index=False)
     shifts.to_csv(args.out / f"synthetic_shift_{log_id}.csv", index=False)
 
     pd.set_option("display.width", 200)
-    print(f"{len(table)} painted map elements:", table.status.value_counts().to_dict(), "\n")
-    print(observed.drop(columns=["n_points", "length_m"]).to_string(index=False))
+    print(f"{len(table)} painted map elements:", table.verdict.value_counts().to_dict(), "\n")
+    print(observed[first].to_string(index=False))
     print("\nSynthetic shift test: |error| <= 5 cm, share of measured elements")
     ok = shifts.assign(ok=shifts.error_cm.abs() <= 5)
     print(ok.pivot_table(index="type", columns="injected_cm", values="ok", aggfunc="mean").round(2).to_string())

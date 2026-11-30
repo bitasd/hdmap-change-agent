@@ -303,12 +303,12 @@ bike-lane line) is not detected.
 
 ## Explore the drive in 3D (Rerun)
 
-![The drive in the Rerun 3D viewer](figures/rerun_viewer.png)
+![The drive in the Rerun 3D viewer](figures/rerun_viewer.jpg)
 
 *All sweeps at once, seen from above and behind the car. Bright yellow = paint; the zebra stripes sit
 inside the map's cyan crosswalks, and the orange map lane lines lie on the road. Red = the path the car
-drove, ending in a right turn; the red box is the car. Below the crosswalks is the start of the drive,
-the rebuilt stretch from step 10, where some orange map lines run over plain asphalt.*
+drove, ending in a right turn (top right); the red box is the car. In the foreground (bottom left) is the
+start of the drive, the rebuilt stretch from step 10, where some orange map lines run over plain asphalt.*
 
 The figures above are flat, top-down snapshots. [Rerun](https://rerun.io) is an open-source viewer
 built for robotics data that changes over time: think of a telemetry dashboard where the "chart" is

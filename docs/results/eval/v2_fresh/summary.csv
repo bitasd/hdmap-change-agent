@@ -1,0 +1,9 @@
+log,note,truth,change_types,elements_seen,n_matches,n_moved,n_paint_missing,n_uncertain,max_flag_conf,labeled_elements,labeled_seen,labeled_flagged,flags_off_label,labeled_verdicts,syn_tests,syn_correct,syn_uncertain,syn_wrong,syn_within_5cm
+7iShen3l9XJokWc7mVxaPTxWaKq8Jjgb__Autumn_2020,new bike lane added,mismatch,lane_geometry_change,92,26,0,14,52,1.0,5,5,4,10,lane_153054306_L=paint_missing(1.00);lane_153054352_L=paint_missing(0.99);lane_153054352_R=uncertain(0.40);lane_153054356_L=paint_missing(0.99);lane_153055602_L=paint_missing(0.80),104,69,35,0,0.98
+b86c6b2e0ed64f4f89f43c1b00391731__Autumn_2020,dashed yellow now subdivides a lane (DTW),mismatch,lane_geometry_change,11,3,3,3,2,0.91,0,0,0,6,,12,10,2,0,0.93
+wzWJgepoOossK6qanGVnCBY27hIMZ2IQ__Autumn_2020,"repaved, intersection guide marking (WDC)",mismatch,lane_geometry_change,144,59,17,35,33,1.0,2,2,0,52,lane_147730602_L=matches(0.54);lane_147730714_R=matches(0.57),236,208,28,0,0.87
+75e8adad50a6324587265e612db3d165__Autumn_2019,was 3 dashed lanes (DTW),mismatch,lane_geometry_change,7,0,0,2,5,1.0,1,1,1,1,lane_47261479_L=paint_missing(1.00),0,0,0,0,0.75
+7K4i22BwSwR2AHsk0novsZmKk74oJlBd__Summer_2020,crosswalk removed (PIT),mismatch,delete_crosswalk,18,2,0,7,9,1.0,1,1,0,7,xwalk_7051562=uncertain(0.00),8,6,2,0,1.0
+pbADFDy5ElABBs4vTFGnGtkQjTqIDKyD__Summer_2020,"crosswalk paint removed, repaved",mismatch,delete_crosswalk,7,0,0,2,5,0.99,3,3,0,2,xwalk_6272230=uncertain(0.00);xwalk_6272231=uncertain(0.00);xwalk_6272288=uncertain(0.00),0,0,0,0,0.0
+XiTmGzRNQHk6B3NOeOmwY0ruV72e3nZH__Summer_2020,"same street as 1SKq, after the map update",match,,13,8,0,1,4,0.79,0,0,0,1,,32,23,9,0,0.95
+FAgoA7JrnYrC0WJTE3eQZSf2R5r1b3On__Summer_2020,"same street as 1SKq, after the map update",match,,14,9,0,0,5,0.0,0,0,0,0,,36,30,6,0,0.97

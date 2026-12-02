@@ -17,7 +17,7 @@ from av2.geometry.camera.pinhole_camera import PinholeCamera
 from av2.utils.io import read_city_SE3_ego, read_feather
 from deviation import inside_crosswalks, painted_boundaries, signed_offsets
 from map_geom import lane_boundaries, on_map_paint
-from confidence import TOLERANCE_CM, score_table
+from confidence import expected_after_shift, score_table
 from measure_deviation import labeled_change_shapes, measure_log
 from paint import ground_mask, paint_mask
 from tbv_io import load_city_points, load_map
@@ -421,9 +421,9 @@ def main() -> None:
 
     # Phase 4: verdicts, and the synthetic test scored as verdicts. Start from elements judged "matches";
     # after shifting the map by d, the expected verdict is "moved" iff |measured offset - d| > tolerance.
-    syn = shifts.merge(table[["element", "verdict"]], on="element")
+    syn = shifts.merge(table[["element", "verdict", "width_m", "width_diff_cm"]], on="element")
     syn = syn[syn.verdict == "matches"]
-    expected = np.where((syn.base_offset_cm - syn.injected_cm).abs() > TOLERANCE_CM, "moved", "matches")
+    expected = expected_after_shift(syn)
     outcome = np.where(syn.verdict_after == expected, "correct",
                        np.where(syn.verdict_after == "uncertain", "uncertain", "wrong"))
     labeled = table[table.labeled_change.fillna(False).astype(bool)] if label_shapes is not None else table.iloc[:0]

@@ -1,0 +1,12 @@
+element,type,length_m,ground_coverage,line_intensity_p90,n_points,observed_m,competing_m,competing_cm,inlier_frac,offset_cm,spread_cm,status,labeled_change,width_m,width_diff_cm,verdict,confidence,sigma_cm,p_side,p_identity,p_paint_at_map,p_looked,p_bare,gap_cm
+lane_120723708_L,DOUBLE_SOLID_YELLOW,99.2,0.91,13.0,842,58.5,0.5,66.3,0.78,-49.0,11.7,measured,False,,,moved,0.79,5.2,1.0,0.99,0.2,,,
+lane_120723708_R,DASHED_WHITE,99.3,0.97,13.0,437,24.0,0.0,,1.0,-26.2,5.5,measured,False,,,moved,0.71,5.1,0.89,1.0,0.2,,,
+lane_120725268_L,DOUBLE_SOLID_YELLOW,22.6,1.0,67.0,302,17.5,2.5,50.8,0.63,17.6,11.2,measured,False,,,matches,0.58,5.5,0.67,0.87,,,,
+lane_120725298_L,DOUBLE_SOLID_YELLOW,62.1,1.0,14.0,1204,56.5,1.0,-5.5,0.61,-54.7,8.5,measured,False,,,moved,0.7,5.1,1.0,0.98,0.28,,,
+lane_120725298_R,DASHED_WHITE,60.6,1.0,13.0,518,17.5,0.0,,1.0,-20.7,4.6,measured,False,,,uncertain,0.44,5.1,0.55,1.0,0.2,,,
+lane_120725306_L,DASHED_WHITE,3.8,1.0,8.0,0,0.0,0.0,,,,,paint_missing,False,,,uncertain,0.47,,,,,0.47,1.0,
+lane_120725318_L,DOUBLE_SOLID_YELLOW,3.6,1.0,13.4,0,0.0,0.0,,,,,paint_missing,False,,,paint_missing,0.75,,,,,0.97,0.77,
+lane_120725320_L,DOUBLE_SOLID_YELLOW,14.9,1.0,17.0,1469,1.0,1.0,41.3,0.9,,,paint_missing,False,,,paint_missing,0.53,,,,,1.0,0.53,
+lane_120725326_R,DASHED_WHITE,14.5,1.0,9.0,86,1.0,1.0,80.3,0.21,,,paint_missing,False,,,paint_missing,0.91,,,,,0.91,1.0,
+xwalk_8094422,CROSSWALK,18.0,1.0,108.0,16301,14.0,,,,12.5,,measured,False,3.28,15.0,matches,0.99,7.1,1.0,0.99,,,,-323.0
+xwalk_8094633,CROSSWALK,17.2,1.0,101.0,4824,12.0,,,,10.0,,measured,False,3.02,29.3,matches,0.98,7.1,1.0,0.98,,,,-306.6

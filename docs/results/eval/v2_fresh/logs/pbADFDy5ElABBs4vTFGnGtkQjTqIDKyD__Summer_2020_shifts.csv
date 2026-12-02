@@ -1,0 +1,5 @@
+element,type,base_offset_cm,injected_cm,recovered_cm,error_cm,verdict_after,confidence_after
+lane_92607120_L,DOUBLE_SOLID_YELLOW,89.0,10,1.1,-8.9,uncertain,0.2
+lane_92607120_L,DOUBLE_SOLID_YELLOW,89.0,25,1.9,-23.1,uncertain,0.27
+lane_92607120_L,DOUBLE_SOLID_YELLOW,89.0,50,9.3,-40.7,uncertain,0.21
+lane_92607120_L,DOUBLE_SOLID_YELLOW,89.0,-25,,,uncertain,0.07

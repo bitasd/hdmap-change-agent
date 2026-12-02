@@ -1,0 +1,8 @@
+element,type,length_m,ground_coverage,line_intensity_p90,n_points,observed_m,competing_m,competing_cm,inlier_frac,offset_cm,spread_cm,status,labeled_change,width_m,width_diff_cm,verdict,confidence,sigma_cm,p_side,p_identity,p_paint_at_map,p_looked,p_bare,reason
+lane_47261413_R,DASHED_WHITE,45.5,0.52,50.0,1876,17.5,21.5,83.0,0.3,-26.7,5.1,measured,False,,,uncertain,0.0,5.1,0.9,0.45,1.0,,,
+lane_47261421_L,DASHED_WHITE,35.1,0.54,4.0,0,0.0,0.0,,,,,paint_missing,False,,,paint_missing,0.96,,,,,0.96,1.0,
+lane_47261479_L,DASHED_WHITE,43.0,1.0,2.0,0,0.0,0.0,,,,,paint_missing,True,,,paint_missing,1.0,,,,,1.0,1.0,
+xwalk_2953780,CROSSWALK,14.7,1.0,28.0,390,7.0,,,,,,faint_paint,False,3.47,,uncertain,0.0,,,,,1.0,0.0,no paint: unmarked or removed?
+xwalk_2953778,CROSSWALK,18.3,0.93,16.0,6,0.0,,,,,,paint_missing,False,3.26,,uncertain,0.0,,,,,1.0,0.6,no paint: unmarked or removed?
+xwalk_2953777,CROSSWALK,21.3,1.0,19.0,4,1.5,,,,,,paint_missing,False,3.38,,uncertain,0.0,,,,,1.0,0.4,no paint: unmarked or removed?
+xwalk_2953262,CROSSWALK,23.8,1.0,12.0,30,1.5,,,,,,paint_missing,False,3.36,,uncertain,0.0,,,,,1.0,0.87,no paint: unmarked or removed?

@@ -53,6 +53,9 @@ def score(row: pd.Series) -> dict:
     if row.status == "not_observed":
         return {"verdict": "not_observed", "confidence": 0.0}
 
+    if row.status == "measured" and row.type == "CROSSWALK":
+        return score_crosswalk(row)
+
     if row.status == "measured":
         sigma = offset_sigma_cm(row)
         # P(true |offset| <= tolerance), with true offset ~ Normal(measured, sigma)
@@ -63,12 +66,9 @@ def score(row: pd.Series) -> dict:
         else:
             # "Moved" needs paint at the new spot AND no paint left at the map's spot: neither a second
             # band in the paint range near the map line, nor faint paint (below the paint range) on it.
-            # Lane lines only: a crosswalk shifted by less than its width still overlaps its own stripes.
-            p_still = 0.0
-            if row.type != "CROSSWALK":
-                competing_cm = row.get("competing_cm", np.nan)
-                near_map = not pd.isna(competing_cm) and abs(competing_cm) <= TOLERANCE_CM
-                p_still = max(p_line(row.competing_m) if near_map else 0.0, p_not_bare(row.line_intensity_p90))
+            competing_cm = row.get("competing_cm", np.nan)
+            near_map = not pd.isna(competing_cm) and abs(competing_cm) <= TOLERANCE_CM
+            p_still = max(p_line(row.competing_m) if near_map else 0.0, p_not_bare(row.line_intensity_p90))
             verdict, conf = "moved", (1 - p_within) * p_id * (1 - p_still)
         return {"verdict": verdict if conf >= DECIDE else "uncertain", "confidence": round(conf, 2),
                 "sigma_cm": round(sigma, 1), "p_side": round(p_within if verdict == "matches" else 1 - p_within, 2),
@@ -81,9 +81,47 @@ def score(row: pd.Series) -> dict:
     seen_m = row.ground_coverage * row.length_m
     p_looked = 1 - np.exp(-seen_m / MISSING_LENGTH_SCALE_M[kind])
     p_bare = 1 - p_not_bare(row.line_intensity_p90)
+    factors = {"p_looked": round(p_looked, 2), "p_bare": round(p_bare, 2)}
+    if kind == "CROSSWALK":
+        # HD maps also store unmarked crosswalks (legal crossings with no paint), so bare asphalt here can't be
+        # told apart from removed paint without an earlier drive of the same spot.
+        return {"verdict": "uncertain", "confidence": 0.0, "reason": "no paint: unmarked or removed?"} | factors
     conf = p_looked * p_bare
-    verdict = "paint_missing" if conf >= DECIDE else "uncertain"
-    return {"verdict": verdict, "confidence": round(conf, 2), "p_looked": round(p_looked, 2), "p_bare": round(p_bare, 2)}
+    return {"verdict": "paint_missing" if conf >= DECIDE else "uncertain", "confidence": round(conf, 2)} | factors
+
+
+def score_crosswalk(row: pd.Series) -> dict:
+    """A painted crosswalk "moved" only if its band and the map polygon no longer overlap at all.
+
+    Map crosswalk outlines are approximate (often drawn narrower than the paint), so a 20 cm tolerance
+    is too tight. Along the road, the map polygon spans `width` and the painted band spans
+    `width + width_diff`, centered `offset` apart: they overlap iff gap = |offset| - (sum of widths) / 2 < 0.
+    """
+    sigma = offset_sigma_cm(row)
+    map_cm = 100 * row.width_m
+    band_cm = map_cm + row.width_diff_cm
+    gap_cm = abs(row.offset_cm) - (map_cm + band_cm) / 2
+    p_overlap = float(norm.cdf(0, gap_cm, sigma))  # P(true gap < 0)
+    p_id = p_identity(row)
+    verdict, p_side = ("matches", p_overlap) if gap_cm < 0 else ("moved", 1 - p_overlap)
+    conf = p_side * p_id
+    return {"verdict": verdict if conf >= DECIDE else "uncertain", "confidence": round(conf, 2),
+            "sigma_cm": round(sigma, 1), "p_side": round(p_side, 2), "p_identity": round(p_id, 2),
+            "gap_cm": round(gap_cm, 1)}
+
+
+def expected_after_shift(syn: pd.DataFrame) -> np.ndarray:
+    """Answer key for the synthetic test: the verdict a correct method gives after the map is shifted.
+
+    `syn` rows: type, base_offset_cm, injected_cm, and for crosswalks width_m, width_diff_cm. Uses the same
+    definition of "moved" as `score`: lane lines beyond TOLERANCE_CM; crosswalks once band and polygon no
+    longer overlap.
+    """
+    offset = (syn.base_offset_cm - syn.injected_cm).abs()
+    map_cm = 100 * syn.width_m
+    crosswalk_moved = offset - (map_cm + map_cm + syn.width_diff_cm) / 2 > 0
+    moved = np.where(syn.type == "CROSSWALK", crosswalk_moved, offset > TOLERANCE_CM)
+    return np.where(moved, "moved", "matches")
 
 
 def score_table(table: pd.DataFrame) -> pd.DataFrame:

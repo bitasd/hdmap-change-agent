@@ -1,0 +1,12 @@
+element,type,length_m,ground_coverage,line_intensity_p90,n_points,observed_m,competing_m,competing_cm,inlier_frac,offset_cm,spread_cm,status,labeled_change,width_m,width_diff_cm,verdict,confidence,p_looked,p_bare,sigma_cm,p_side,p_identity,p_paint_at_map,gap_cm,reason
+lane_111944920_L,DOUBLE_SOLID_YELLOW,47.3,0.57,43.0,349,1.5,0.5,-56.1,0.83,,,faint_paint,False,,,uncertain,0.0,1.0,0.0,,,,,,
+lane_111944953_R,SOLID_WHITE,46.3,0.75,64.0,1121,11.5,0.0,,1.0,0.3,4.0,measured,False,,,matches,0.98,,,5.1,1.0,0.98,,,
+lane_111946148_L,DOUBLE_SOLID_YELLOW,24.1,0.73,53.0,52,5.0,0.5,87.9,0.85,-12.8,2.2,measured,False,,,matches,0.68,,,5.1,0.92,0.74,,,
+lane_111946358_L,DOUBLE_SOLID_YELLOW,7.2,1.0,32.0,1,0.5,0.0,,1.0,,,faint_paint,False,,,uncertain,0.0,1.0,0.0,,,,,,
+lane_111946360_R,DASHED_WHITE,25.3,0.69,7.0,65,4.5,0.5,-45.6,0.62,2.7,2.7,measured,False,,,matches,0.7,,,5.1,1.0,0.7,,,
+lane_111977704_R,SOLID_WHITE,8.2,1.0,64.0,74,8.0,0.0,,1.0,-2.0,3.4,measured,False,,,matches,0.93,,,5.1,1.0,0.93,,,
+xwalk_7518453,CROSSWALK,20.1,1.0,100.0,17251,9.5,,,,-6.4,,measured,False,3.71,-19.0,matches,0.96,,,7.1,1.0,0.96,,-355.1,
+xwalk_7518523,CROSSWALK,8.2,1.0,4.0,0,0.0,,,,,,paint_missing,False,3.16,,uncertain,0.0,1.0,1.0,,,,,,no paint: unmarked or removed?
+xwalk_7518617,CROSSWALK,17.0,0.99,114.0,19863,13.0,,,,7.2,,measured,False,3.61,-11.7,matches,0.99,,,7.1,1.0,0.99,,-347.9,
+xwalk_7518769,CROSSWALK,15.7,0.97,94.0,12146,11.0,,,,-7.6,,measured,False,4.0,-34.0,matches,0.97,,,7.1,1.0,0.97,,-375.4,
+xwalk_7518805,CROSSWALK,20.5,1.0,104.0,23770,15.5,,,,0.9,,measured,False,3.78,-18.4,matches,0.99,,,7.1,1.0,0.99,,-367.9,

@@ -1,0 +1,5 @@
+element,type,base_offset_cm,injected_cm,recovered_cm,error_cm,verdict_after,confidence_after
+lane_47261413_R,DASHED_WHITE,-26.7,10,10.0,0.0,uncertain,0.0
+lane_47261413_R,DASHED_WHITE,-26.7,25,25.0,0.0,uncertain,0.0
+lane_47261413_R,DASHED_WHITE,-26.7,50,-101.9,-151.9,uncertain,0.0
+lane_47261413_R,DASHED_WHITE,-26.7,-25,-25.0,0.0,uncertain,0.45

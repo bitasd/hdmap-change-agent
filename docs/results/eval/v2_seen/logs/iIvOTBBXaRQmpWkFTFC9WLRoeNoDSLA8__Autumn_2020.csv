@@ -1,0 +1,4 @@
+element,type,length_m,ground_coverage,line_intensity_p90,n_points,observed_m,competing_m,competing_cm,inlier_frac,offset_cm,spread_cm,status,labeled_change,width_m,width_diff_cm,verdict,confidence,sigma_cm,p_side,p_identity,gap_cm
+xwalk_9791949,CROSSWALK,15.2,1.0,112.0,9486,13.5,,,,43.0,,measured,False,3.31,97.4,matches,0.99,7.1,1.0,0.99,-336.7
+xwalk_9791979,CROSSWALK,16.5,1.0,113.0,19753,14.0,,,,55.5,,measured,False,3.23,77.3,matches,0.99,7.1,1.0,0.99,-306.1
+xwalk_9792147,CROSSWALK,14.5,1.0,111.0,13994,12.0,,,,-54.5,,measured,False,3.16,80.2,matches,0.98,7.1,1.0,0.98,-301.6

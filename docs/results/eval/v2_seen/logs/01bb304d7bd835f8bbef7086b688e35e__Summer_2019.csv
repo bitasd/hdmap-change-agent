@@ -1,0 +1,32 @@
+element,type,length_m,ground_coverage,line_intensity_p90,n_points,observed_m,competing_m,competing_cm,inlier_frac,offset_cm,spread_cm,status,labeled_change,width_m,width_diff_cm,verdict,confidence,p_looked,p_bare,sigma_cm,p_side,p_identity,p_paint_at_map,reason,gap_cm
+lane_33045029_L,SOLID_YELLOW,17.2,0.94,11.0,2,0.5,0.0,,1.0,,,paint_missing,False,,,paint_missing,0.93,1.0,0.93,,,,,,
+lane_33045029_R,SOLID_WHITE,15.3,0.97,5.0,0,0.0,0.0,,,,,paint_missing,False,,,paint_missing,1.0,1.0,1.0,,,,,,
+lane_33045168_L,DASHED_WHITE,19.1,0.87,6.0,1,0.5,0.0,,1.0,,,paint_missing,True,,,paint_missing,0.94,0.94,1.0,,,,,,
+lane_33046648_L,SOLID_YELLOW,2.9,1.0,39.0,0,0.0,0.0,,,,,faint_paint,False,,,uncertain,0.0,0.94,0.0,,,,,,
+lane_33046648_R,DASHED_WHITE,2.8,1.0,105.8,44,3.0,0.5,-46.1,0.98,7.5,4.0,measured,False,,,matches,0.54,,,5.4,0.99,0.54,,,
+lane_33046649_R,DASHED_WHITE,32.4,0.55,36.1,12,3.5,0.5,37.9,0.86,,,faint_paint,False,,,uncertain,0.0,0.95,0.0,,,,,,
+lane_33046650_L,SOLID_WHITE,18.1,1.0,38.0,107,2.5,1.0,-53.8,0.73,-87.6,10.8,measured,False,,,uncertain,0.0,,,7.9,1.0,0.4,1.0,,
+lane_33046686_R,DASHED_WHITE,31.5,0.56,75.0,91,3.0,0.0,,1.0,1.7,4.5,measured,False,,,matches,0.63,,,5.5,1.0,0.63,,,
+lane_33046744_L,SOLID_WHITE,7.4,1.0,42.8,0,0.0,0.0,,,,,faint_paint,False,,,uncertain,0.0,1.0,0.0,,,,,,
+lane_33046765_L,DASHED_WHITE,19.0,1.0,10.0,31,2.5,0.5,9.7,0.91,-96.6,3.8,measured,False,,,uncertain,0.4,,,5.4,1.0,0.47,0.15,,
+lane_33046813_L,DASHED_WHITE,21.3,1.0,9.0,161,10.5,3.5,-48.3,0.56,-83.2,11.0,measured,False,,,moved,0.73,,,5.8,1.0,0.73,0.0,,
+lane_33046814_L,DASHED_WHITE,21.3,0.98,6.0,0,0.0,0.0,,,,,paint_missing,True,,,paint_missing,0.97,0.97,1.0,,,,,,
+lane_33046900_R,DASHED_WHITE,12.7,1.0,58.0,388,2.0,3.5,13.2,0.88,-79.3,1.9,measured,False,,,uncertain,0.0,,,5.1,1.0,0.18,1.0,,
+lane_33046902_L,SOLID_YELLOW,21.7,1.0,87.0,489,11.0,5.0,41.2,0.41,-1.9,6.1,measured,False,,,matches,0.67,,,5.3,1.0,0.67,,,
+lane_33046938_R,DASHED_WHITE,2.7,1.0,6.0,0,0.0,0.0,,,,,paint_missing,False,,,uncertain,0.36,0.36,1.0,,,,,,
+lane_33046962_L,SOLID_YELLOW,20.1,1.0,47.0,0,0.0,0.0,,,,,faint_paint,False,,,uncertain,0.0,1.0,0.0,,,,,,
+lane_33047006_L,DASHED_WHITE,20.8,1.0,104.0,392,20.0,1.5,-78.1,0.6,11.0,4.7,measured,False,,,matches,0.89,,,5.1,0.96,0.93,,,
+lane_33047105_L,SOLID_YELLOW,21.3,1.0,41.0,21,2.5,0.5,-59.7,0.44,,,faint_paint,False,,,uncertain,0.0,1.0,0.0,,,,,,
+lane_33047182_R,SOLID_WHITE,20.5,0.95,10.0,10,1.0,0.0,,1.0,,,paint_missing,False,,,paint_missing,1.0,1.0,1.0,,,,,,
+lane_33047193_R,SOLID_WHITE,20.5,0.81,38.3,55,4.5,1.0,-46.3,0.62,-81.0,12.0,measured,False,,,uncertain,0.0,,,7.1,1.0,0.64,1.0,,
+lane_33047210_L,SOLID_YELLOW,7.2,1.0,20.8,3,0.5,0.5,60.2,0.5,,,paint_missing,False,,,uncertain,0.28,1.0,0.28,,,,,,
+lane_33047210_R,DASHED_WHITE,5.2,0.91,6.0,0,0.0,0.0,,,,,paint_missing,True,,,paint_missing,0.55,0.55,1.0,,,,,,
+lane_33047213_L,SOLID_WHITE,9.1,1.0,6.0,2,1.0,0.0,,1.0,,,paint_missing,False,,,paint_missing,1.0,1.0,1.0,,,,,,
+lane_33047218_R,SOLID_WHITE,12.2,1.0,65.0,173,3.5,1.0,-38.9,0.75,-7.2,6.1,measured,False,,,matches,0.53,,,5.8,0.99,0.54,,,
+xwalk_2044307,CROSSWALK,17.6,0.72,40.0,11,0.0,,,,,,faint_paint,False,4.85,,uncertain,0.0,1.0,0.0,,,,,no paint: unmarked or removed?,
+xwalk_2044292,CROSSWALK,11.3,1.0,106.0,2357,10.0,,,,2.3,,measured,False,4.33,-12.0,matches,0.96,,,7.1,1.0,0.96,,,-424.7
+xwalk_2044291,CROSSWALK,18.0,1.0,111.0,8502,15.5,,,,11.0,,measured,False,4.9,-28.7,matches,0.99,,,7.1,1.0,0.99,,,-464.7
+xwalk_2041839,CROSSWALK,15.0,1.0,40.0,76,0.0,,,,,,faint_paint,False,5.06,,uncertain,0.0,1.0,0.0,,,,,no paint: unmarked or removed?,
+xwalk_2041838,CROSSWALK,13.8,1.0,75.0,2713,10.5,,,,5.6,,measured,False,3.96,-19.8,matches,0.97,,,7.1,1.0,0.97,,,-380.5
+xwalk_2041837,CROSSWALK,9.1,1.0,81.0,245,3.0,,,,,,faint_paint,False,4.82,,uncertain,0.0,1.0,0.0,,,,,no paint: unmarked or removed?,
+xwalk_2041836,CROSSWALK,16.0,0.98,111.0,8586,15.0,,,,-0.4,,measured,False,4.9,-20.1,matches,0.99,,,7.1,1.0,0.99,,,-479.6

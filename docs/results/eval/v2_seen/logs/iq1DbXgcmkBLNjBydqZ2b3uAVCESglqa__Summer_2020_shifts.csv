@@ -1,0 +1,17 @@
+element,type,base_offset_cm,injected_cm,recovered_cm,error_cm,verdict_after,confidence_after
+xwalk_6166049,CROSSWALK,-2.0,10,10.0,0.0,matches,1.0
+xwalk_6166049,CROSSWALK,-2.0,25,23.2,-1.8,matches,1.0
+xwalk_6166049,CROSSWALK,-2.0,50,50.0,0.0,matches,1.0
+xwalk_6166049,CROSSWALK,-2.0,-25,-26.8,-1.8,matches,1.0
+xwalk_6166429,CROSSWALK,0.3,10,10.0,0.0,matches,1.0
+xwalk_6166429,CROSSWALK,0.3,25,24.7,-0.3,matches,1.0
+xwalk_6166429,CROSSWALK,0.3,50,50.0,0.0,matches,1.0
+xwalk_6166429,CROSSWALK,0.3,-25,-25.3,-0.3,matches,1.0
+xwalk_6166457,CROSSWALK,-1.0,10,10.0,0.0,matches,0.97
+xwalk_6166457,CROSSWALK,-1.0,25,24.7,-0.3,matches,0.97
+xwalk_6166457,CROSSWALK,-1.0,50,50.0,0.0,matches,0.97
+xwalk_6166457,CROSSWALK,-1.0,-25,-25.3,-0.3,matches,0.97
+xwalk_6168337,CROSSWALK,-4.8,10,10.0,0.0,matches,0.99
+xwalk_6168337,CROSSWALK,-4.8,25,24.9,-0.1,matches,0.99
+xwalk_6168337,CROSSWALK,-4.8,50,50.0,0.0,matches,0.99
+xwalk_6168337,CROSSWALK,-4.8,-25,-25.1,-0.1,matches,0.99

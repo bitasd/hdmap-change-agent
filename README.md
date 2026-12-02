@@ -22,13 +22,15 @@ synthetic map shifts it gives 26 correct and 10 "uncertain" verdicts out of 36, 
 
 Status and plan: [ROADMAP.md](ROADMAP.md). So far: LiDAR in the map frame, ground segmentation,
 lane-paint extraction, per-element deviation + status, a verdict + confidence per element
-(*matches* / *moved* / *paint missing* / *uncertain*), and a first evaluation on 9 unseen drives.
-Next: crosswalk rules that respect what the map means, then fresh held-out drives.
+(*matches* / *moved* / *paint missing* / *uncertain*), and an evaluation on 18 labeled drives. Next: confidence calibration, then the natural-language agent.
 
-**Evaluation on 9 unseen drives (3 cities):** every changed drive raises an alarm (recall 1.00), but so does
-every unchanged one (precision 0.56). The measurement itself generalizes (0 wrong verdicts in 468 synthetic
-tests); 10 of 12 false alarms are crosswalks, because HD maps store unmarked crosswalks and draw crosswalk
-outlines loosely. Details and figures: [walkthrough steps 15-16](docs/walkthrough.md#15-evaluation-on-9-drives-the-method-has-never-seen).
+**Evaluation (18 TbV drives, 5 cities):** a first round on 9 unseen drives caught every change but also
+alarmed on every unchanged drive (precision 0.56). The cause was crosswalks: HD maps store unmarked
+crosswalks and draw their outlines loosely. With crosswalk rules that respect this, fixed *before* testing,
+8 fresh randomly drawn drives give drive-level precision 1.00 / recall 1.00, with two honest caveats: only
+2 of 6 alarms land on the labeled line itself, and precision rests on just 2 unchanged drives. The measurement
+holds up throughout: 0 wrong verdicts in 968 synthetic map-shift tests. Details:
+[walkthrough steps 15-17](docs/walkthrough.md#15-evaluation-on-9-drives-the-method-has-never-seen).
 
 Data: [Argoverse 2 TbV](https://argoverse.github.io/user-guide/datasets/map_change_detection.html).
 Change labels from [johnwlambert/tbv](https://github.com/johnwlambert/tbv) (CC BY-NC-SA 4.0), used for evaluation only.

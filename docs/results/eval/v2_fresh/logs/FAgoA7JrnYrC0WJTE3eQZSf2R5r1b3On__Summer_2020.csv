@@ -1,0 +1,15 @@
+element,type,length_m,ground_coverage,line_intensity_p90,n_points,observed_m,competing_m,competing_cm,inlier_frac,offset_cm,spread_cm,status,labeled_change,width_m,width_diff_cm,verdict,confidence,sigma_cm,p_side,p_identity,p_paint_at_map,reason,p_looked,p_bare,gap_cm
+lane_113603420_L,DOUBLE_SOLID_YELLOW,47.3,1.0,52.0,830,47.0,1.5,-11.8,0.96,18.5,7.9,measured,False,,,matches,0.6,5.1,0.62,0.97,,,,,
+lane_113603453_R,SOLID_WHITE,46.3,1.0,101.0,4858,46.5,3.5,-96.5,0.97,-4.7,5.2,measured,False,,,matches,0.93,5.0,1.0,0.93,,,,,
+lane_113603503_R,SOLID_WHITE,17.5,0.14,86.0,239,2.0,0.5,62.0,0.38,-12.6,3.1,measured,False,,,uncertain,0.36,5.4,0.92,0.39,,,,,
+lane_113605956_L,DASHED_WHITE,37.5,0.51,74.0,156,9.5,1.0,-51.8,0.65,7.8,4.4,measured,False,,,matches,0.86,5.2,0.99,0.87,,,,,
+lane_113606030_L,DOUBLE_SOLID_YELLOW,36.3,0.49,61.0,67,14.0,0.5,50.4,0.48,-1.9,3.1,measured,False,,,matches,0.96,5.1,1.0,0.96,,,,,
+lane_113606374_L,DOUBLE_SOLID_YELLOW,7.2,1.0,71.0,88,7.5,0.0,,0.89,6.6,4.6,measured,False,,,matches,0.91,5.2,0.99,0.92,,,,,
+lane_113668903_R,SOLID_WHITE,8.2,1.0,104.0,216,8.5,0.0,,1.0,0.4,4.2,measured,False,,,matches,0.94,5.2,1.0,0.94,,,,,
+xwalk_7636199,CROSSWALK,16.6,0.88,24.0,86,3.5,,,,,,paint_missing,False,3.49,,uncertain,0.0,,,,,no paint: unmarked or removed?,1.0,0.07,
+xwalk_7636230,CROSSWALK,20.1,1.0,110.0,7340,10.5,,,,-3.6,,measured,False,3.71,-15.4,matches,0.97,7.1,1.0,0.97,,,,,-359.7
+xwalk_7636367,CROSSWALK,17.0,0.62,109.0,258,8.5,,,,,,faint_paint,False,3.61,,uncertain,0.0,,,,,no paint: unmarked or removed?,1.0,0.0,
+xwalk_7636464,CROSSWALK,15.7,0.92,110.0,8905,11.0,,,,-4.2,,measured,False,4.0,-38.9,matches,0.97,7.1,1.0,0.97,,,,,-376.4
+xwalk_7636502,CROSSWALK,20.5,0.66,105.0,2278,12.0,,,,4.1,,measured,False,3.78,-24.5,matches,0.98,7.1,1.0,0.98,,,,,-361.6
+xwalk_7636554,CROSSWALK,18.6,0.99,18.0,5,1.5,,,,,,paint_missing,False,3.69,,uncertain,0.0,,,,,no paint: unmarked or removed?,1.0,0.47,
+xwalk_7636890,CROSSWALK,20.9,0.65,31.0,419,0.0,,,,,,faint_paint,False,3.54,,uncertain,0.0,,,,,no paint: unmarked or removed?,1.0,0.0,

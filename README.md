@@ -24,7 +24,7 @@ Status and plan: [ROADMAP.md](ROADMAP.md). So far: LiDAR in the map frame, groun
 lane-paint extraction, per-element deviation + status, a verdict + confidence per element
 (*matches* / *moved* / *paint missing* / *uncertain*), and an evaluation on 18 labeled drives. Next: confidence calibration, then the natural-language agent.
 
-**Evaluation (18 TbV drives, 5 cities):** a first round on 9 unseen drives caught every change but also
+**Evaluation (18 TbV drives, 4 cities):** a first round on 9 unseen drives caught every change but also
 alarmed on every unchanged drive (precision 0.56). The cause was crosswalks: HD maps store unmarked
 crosswalks and draw their outlines loosely. With crosswalk rules that respect this, fixed *before* testing,
 8 fresh randomly drawn drives give drive-level precision 1.00 / recall 1.00, with two honest caveats: only
